@@ -35,9 +35,9 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 ### Preconditions
 * **COME UP** with your `Custom URL scheme` (or `Protocol`), in my example it is "facebook.auth", but it can be "facebook.auth" (**note** that `Custom URL scheme` (or `Protocol`) is not the same as your actual package name or bundle id)
 * For Android, iOS, UWP: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below
-* For Android: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URL scheme` inside, like `<data android:scheme="google.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO CHANGE** "google.auth" to your `Custom URL scheme`! ![AndroidManifest](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/AndroidManifest.png?raw=true)
-* For iOS: navigate to `Player Settings > Other > Configuration` and add your `Custom URL scheme` to `Supported URL schemes`, for example "google.auth"
-* For Universal Windows Platform: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it MUST contain a period symbol, for example "google.auth"), then enable `InternetClient` in `Capabilities`
+* For Android: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URL scheme` inside, like `<data android:scheme="facebook.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO CHANGE** "facebook.auth" to your `Custom URL scheme`!
+* For iOS: navigate to `Player Settings > Other > Configuration` and add your `Custom URL scheme` to `Supported URL schemes`, for example "facebook.auth"
+* For Universal Windows Platform: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it MUST contain a period symbol, for example "facebook.auth"), then enable `InternetClient` in `Capabilities`
 
 ### Setup steps
 1) Visit https://developers.facebook.com/apps
