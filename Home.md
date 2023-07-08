@@ -42,13 +42,13 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 ### Setup steps
 1) Visit https://developers.facebook.com/apps
 2) Create a new app if needed
-3) Make sure that **Facebook Login** is added to **Products** (add if not)
+3) Make sure that `Facebook Login` is added to `Products` (add if not)
 4) Copy `App ID`
 
 ### Additional steps for Android, iOS and UWP
-1) Open **Facebook Login** from **Products** and navigate to **Settings > Valid OAuth Redirect URIs**. The problem is that Facebook doesn't allow deep links for Valid OAuth Redirect URIs (it requires "https" in the URL). So we have to use a workaround (I've registered a bug on this).
-2) Visit https://tinyurl.com and create a short URL for your deep link "facebook.auth:/oauth2callback" (use your scheme).
-3) Paste the URL to **Valid OAuth Redirect URIs**. This will allow returning to your app using deep links and passing data to it.
+1) Open `Facebook Login` from `Products` and navigate to `Settings > Valid OAuth Redirect URIs`. The problem is that Facebook doesn't allow deep links for `Valid OAuth Redirect URIs` (it requires "https" in the URL). So we have to use a workaround (I've registered a bug on this).
+2) Visit https://tinyurl.com and create a short URL for your deep link `facebook.auth:/oauth2callback` (use your scheme).
+3) Paste the URL to `Valid OAuth Redirect URIs`. This will allow returning to your app using deep links and passing data to it.
 	
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
@@ -59,7 +59,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 4) Build and test
 
 ### Next steps (extend the asset by yourself):
-* You can add more scopes (like **email**) from your Facebook app settings, then edit `UserInfoEndpoint` and `AccessScope` constants inside the `FacebookAuth` class
+* You can add more scopes (like `email`) from your Facebook app settings, then edit `UserInfoEndpoint` and `AccessScope` constants inside the `FacebookAuth` class
 * You may want to save access tokens for further use, please refer to `TokenExchangeResponse` and uncomment all properties
 * Check `expires_in` and request a new access token with `refresh_token`
 * If you have the backend (server-side), send access tokens and get user info on it (to avoid tapmering user data when sending from a client to your server)
