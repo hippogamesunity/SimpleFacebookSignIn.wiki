@@ -1,0 +1,77 @@
+### Welcome to Simple Facebook Sign-In wiki!
+The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Mac, Universal Windows Platform (UWP) and WebGL apps made with Unity.
+
+### Benefits
+* Cross-platform user auth for cross-platform games and apps
+* No plugins, no 3rd party libs, no dependencies
+* No impact to build size
+* More security for client-server apps (get an access token on a client, get all user data on a server to avoid tampering)
+
+### Alternatives
+* [Facebook SDK for Unity](https://developers.facebook.com/docs/unity/)
+
+### Understanding how it works
+* For Android, iOS, Universal Windows Platform:
+	- Request an auth code with redirecting to the app using deep linking
+	- Receive the auth code by handling Application.deepLinkActivated
+	- Exchange the auth code for an access token using UnityWebRequest
+	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
+
+* For Windows and Mac
+	- Request an auth code with loopback to localhost
+	- Receive the auth code by listening localhost using System.Net.HttpListener
+	- Exchange the auth code for an access token using UnityWebRequest
+	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
+
+* For WebGL
+	- Request an access token with redirecting by URL (the app will be launched in a new browser tab)
+	- Get the access token from Application.absoluteURL
+	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
+
+### Terminology
+* `Custom URL scheme` is the first part of an URL before `:`, it's used to determine an app that should be launched. The second part of an URL is `path`, it can be used to pass additional parameters to the app. For example "facebook.auth:/oauth2callback", "facebook.auth" is a scheme and "/oauth2callback" is a path. It's a way how _deep linking_ works when your app is launched by URL redirecting. Note that the path should begin with a single slash, which is different from regular HTTP URLs.
+* `Protocol` for Universal Windows Platform is the same thing as `Custom URL scheme` for Android and iOS.
+
+### Preconditions
+* **COME UP** with your `Custom URL scheme` (or `Protocol`), in my example it is "facebook.auth", but it can be "facebook.auth" (**note** that `Custom URL scheme` (or `Protocol`) is not the same as your actual package name or bundle id)
+* For Android, iOS, UWP: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below
+* For Android: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URL scheme` inside, like `<data android:scheme="google.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO CHANGE** "google.auth" to your `Custom URL scheme`! ![AndroidManifest](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/AndroidManifest.png?raw=true)
+* For iOS: navigate to `Player Settings > Other > Configuration` and add your `Custom URL scheme` to `Supported URL schemes`, for example "google.auth"
+* For Universal Windows Platform: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it MUST contain a period symbol, for example "google.auth"), then enable `InternetClient` in `Capabilities`
+
+### Setup steps
+1) Visit https://developers.facebook.com/apps
+2) Create a new app if needed
+3) Make sure that **Facebook Login** is added to **Products** (add if not)
+4) Copy `App ID`
+
+### Additional steps for Android, iOS and UWP
+1) Open **Facebook Login** from **Products** and navigate to **Settings > Valid OAuth Redirect URIs**. The problem is that Facebook doesn't allow deep links for Valid OAuth Redirect URIs (it requires "https" in the URL). So we have to use a workaround (I've registered a bug on this).
+2) Visit https://tinyurl.com and create a short URL for your deep link "facebook.auth:/oauth2callback" (use your scheme).
+3) Paste the URL to **Valid OAuth Redirect URIs**. This will allow returning to your app using deep links and passing data to it.
+	
+### Usage
+1) Check our `Example` scene and C# code of `Example.cs`
+2) Call `FacebookAuth.Auth`
+	* For Android, iOS, UWP: pass `Client ID` and `Custom URL scheme` (or `Protocol`)
+	* For Windows, Mac and WebGL: pass `Client ID`
+3) Set `AuthCallback` as the last argument for `FacebookAuth.Auth`
+4) Build and test
+
+### Next steps (extend the asset by yourself):
+* You can add more scopes (like **email**) from your Facebook app settings, then edit `UserInfoEndpoint` and `AccessScope` constants inside the `FacebookAuth` class
+* You may want to save access tokens for further use, please refer to `TokenExchangeResponse` and uncomment all properties
+* Check `expires_in` and request a new access token with `refresh_token`
+* If you have the backend (server-side), send access tokens and get user info on it (to avoid tapmering user data when sending from a client to your server)
+
+### Notes
+* Don't use the default `App ID` and `Custom URL scheme` that come with the asset in production, they are for test purposes only and can be disabled/blocked
+* Don't forget to send your Facebook app for review to remove limitations
+
+### Support
+* [FAQ & Troubleshooting](https://github.com/hippogamesunity/SimpleFacabookSignIn/wiki/FAQ-&-Troubleshooting)
+* [Discord](https://discord.gg/4ht2AhW)
+
+### Links
+* [Meta for Developers](https://developers.facebook.com/apps)
+* [OIDC Code Flow with PKCE for Manually Built Facebook Login Flows](https://developers.facebook.com/docs/facebook-login/guides/advanced/oidc-token)
