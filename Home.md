@@ -49,6 +49,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 1) Open `Facebook Login` from `Products` and navigate to `Settings > Valid OAuth Redirect URIs`. The problem is that Facebook doesn't allow deep links for `Valid OAuth Redirect URIs` (it requires "https" in the URL). So we have to use the following **workaround** (I've registered a bug on this).
 2) Visit https://tinyurl.com and create a short URL for your deep link `facebook.auth:/oauth2callback` (use your scheme).
 3) Paste the URL to `Valid OAuth Redirect URIs`. This makes possible to return to your app using deep links and passing data to it after users login.
+4) Edit `_redirectUri` variable inside `FacebookAuth.Auth` (line 94).
 	
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
