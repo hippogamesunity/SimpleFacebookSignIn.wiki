@@ -75,7 +75,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 * If you have the backend (server-side), send access tokens and get user info on it (to avoid tapmering user data when sending from a client to your server)
 
 ### Notes
-* Don't use the default `App ID` and `Custom URL scheme` that come with the asset in production, they are for test purposes only and can be disabled/blocked
+* Don't use the default `App ID` and `Custom URI scheme` that come with the asset in production, they are for test purposes only and can be disabled/blocked
 * Don't forget to send your Facebook app for review to remove limitations
 
 ### Support
