@@ -13,6 +13,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 ### Terminology
 * `URI` is a uniform resource identifier.
 * `URL` is a uniform resource locator. URL is the subset of URI, it identifies the web address or location of a unique resource.
+* `OAuth` is Open Authorization protocol
 * Facebook `Authorization Endpoint` is Facebook OAuth service where users can safely sign in.
 * `Redirect URI` is used by Facebook `Authorization Endpoint` to safely return parameters to your app.
 * `OAuth Redirect` is a process of passing parameters with `Redirect URI`
