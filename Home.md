@@ -19,16 +19,17 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 	- The app requests user data with `access token`
 
 * For Android, iOS, Universal Windows Platform:
+	- **The platforms support deep linking**
 	- `Redirect URI` is a deep link which activates the app and provides URI parameters
 
 * For Windows, Mac and Editor
-	- The platforms don't support deep linking
+	- **The platforms don't support deep linking**
 	- `Redirect URI` is `http://localhost:port/` with a random port
 	- The app listens to localhost with `HttpListener` to obtain `code`
 	- Further workflow is the same (exchanging `code`, requesting user data)
 
 * For WebGL
-	- The platform doesn't support deep linking, but also can't listen to localhost
+	- **The platform doesn't support deep linking, but also can't listen to localhost**
 	- The app requests `access token` directly (the `code` exhange step is skipped)
 	- `Redirect URI` is `Application.absoluteURL` which is the URL of the app on web hosting
 	- The app is launched in a new browser tab and obtains `access token` from `Application.absoluteURL`
