@@ -52,11 +52,11 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 * You can implement your own `OAuth Intermediary Endpoint`. Please feel free to request ASP.NET source codes from me.
 
 ### Preconditions
-* Pick your `Custom URI scheme` (or `Protocol`), in my example it is `facebook.auth`, but it can be `myapp.auth` (**note** that `Custom URI scheme` is not the same as your actual package name or bundle id)
-* For Android, iOS, UWP: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below
+* Pick your `Custom URI scheme` (or `Protocol`). In my example it is `facebook.auth`, but it can be `myapp.auth` (**note** that `Custom URI scheme` is not the same as your actual package name or bundle id).
+* For Android, iOS, UWP: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below.
 * For Android: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URI scheme` inside, like `<data android:scheme="facebook.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO REPLACE** `facebook.auth` with your `Custom URI scheme`!
 * For iOS: navigate to `Player Settings > Other > Configuration` and add your `Custom URI scheme` to `Supported URL schemes`, for example "facebook.auth"
-* For Universal Windows Platform: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it **MUST** contain a period symbol, for example `facebook.auth`), then enable `InternetClient` in `Capabilities`
+* For Universal Windows Platform: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it **MUST** contain a period symbol, for example `facebook.auth`), then enable `InternetClient` in `Capabilities`.
 
 ### Setup steps
 1) Visit https://developers.facebook.com/apps
