@@ -12,21 +12,20 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 
 ### Understanding how it works
 * General workflow:
-	- An app navigates a user to a server OAuth endpoint using a default web browser (embedded webviews are not allowed)
-	- The user signs in with his login and password
-	- The server OAuth endpoint redirects the user to `Redirect URI` (it's a deep link to the app when possible) and provides `code` to the app in URI parameters)
-	- The app is activated, obtains `code` and exchanges it for `access token`
+	- Your app navigates a user to Facebook `Authorization Endpoint` using a default web browser (embedded webviews are not allowed)
+	- The user signs in using his login and password
+	- Facebook `Authorization Endpoint` redirects the user to `Redirect URI` (it's a deep link to the app when possible) and provides `code` to the app in URI parameters)
+	- The app is activated and obtains `code` 
+	- The app exchanges `code` for `access token`
 	- The app requests user data with `access token`
 
-* For Android, iOS, Universal Windows Platform:
-	- **The platforms support deep linking**
+* For Android, iOS, Universal Windows Platform (these platforms support deep linking):
 	- `Redirect URI` is a deep link which activates the app and provides URI parameters
 
-* For Windows, Mac, WebGL and Editor
-	- **The platforms don't support deep linking**
-	- `Redirect URI` is empty (not used), in this case `Intermediary Endpoint` will ephemerly save `code` that can be requested by the app using POST
+* For Windows, Mac, WebGL and Editor (these platforms don't support deep linking):
+	- `Redirect URI` is empty (not used), in this case `Intermediary Endpoint` will ephemerly save `code` that can be further requested by the app
 	- The app obtains `code` from `OAuth Intermediary Endpoint` with a POST request
-	- Further workflow is the same (exchanging `code`, requesting user data)
+	- Further workflow is the same (exchanging `code` for `access token`, requesting user data)
 
 ### OAuth Intermediary Endpoint
 `OAuth Intermediary Endpoint` is used to workaround 2 issues:
