@@ -17,7 +17,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 * `Protocol` for Universal Windows Platform is the same thing as `Custom URI scheme` for Android and iOS.
 * `OAuth` is [Open Authorization](https://oauth.net/) protocol.
 * Facebook `Authorization Endpoint` is Facebook OAuth service where users can safely sign in.
-* `Redirect URI` is used by Facebook `Authorization Endpoint` to safely return parameters to your app.
+* `Redirect URI` is used by Facebook `Authorization Endpoint` to safely return data to your app (like auth codes, access tokens).
 * `OAuth Redirect` is a process of passing parameters with `Redirect URI`, it's considered to be a more secure way to transfer params.
 * `Authorization Middleware` is my implementation of an intermediary between Facebook and your app. It's used to workaround some Facebook limitations described below.
 
