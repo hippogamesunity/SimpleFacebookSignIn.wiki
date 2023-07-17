@@ -24,7 +24,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 * For Windows, Mac and Editor
 	- The platforms don't support deep linking
 	- `Redirect URI` is `http://localhost:port/` with a random port
-	- The app listens to localhost with 'HttpListener' to obtain `code`
+	- The app listens to localhost with `HttpListener` to obtain `code`
 	- Further workflow is the same (exchanging `code`, requesting user data)
 
 * For WebGL
