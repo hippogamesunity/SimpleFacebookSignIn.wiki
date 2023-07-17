@@ -1,5 +1,5 @@
 ### Welcome to Simple Facebook Sign-In wiki!
-The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Mac, Universal Windows Platform (UWP) and WebGL apps made with Unity.
+The asset provides Facebook sign-in with OAuth 2.0 for **Android, iOS, Windows, Mac, Universal Windows Platform (UWP)** and WebGL apps made with Unity.
 
 ### Benefits
 * Cross-platform user auth for cross-platform games and apps
@@ -29,10 +29,10 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 	- The app exchanges `code` for `access token`
 	- The app requests user data with `access token`
 
-* For Android, iOS, Universal Windows Platform (these platforms support deep linking):
+* For **Android, iOS, Universal Windows Platform** (these platforms support deep linking):
 	- `Redirect URI` is a deep link which activates the app and provides URI parameters
 
-* For Windows, Mac, WebGL and Editor (these platforms don't support deep linking):
+* For **Windows, Mac, WebGL and Editor** (these platforms don't support deep linking):
 	- `Redirect URI` is empty (not used), in this case `Intermediary Endpoint` will temporarily save `code` that can be further requested by the app
 	- The app obtains `code` from `OAuth Intermediary Endpoint` with a POST request
 	- Further workflow is the same (exchanging `code` for `access token`, requesting user data)
@@ -53,10 +53,10 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 
 ### Preconditions
 * Pick your `Custom URI scheme` (or `Protocol`). In my example it is `facebook.auth`, but it can be `myapp.auth` (**note** that `Custom URI scheme` is not the same as your actual package name or bundle id).
-* For Android, iOS, UWP: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below.
-* For Android: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URI scheme` inside, like `<data android:scheme="facebook.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO REPLACE** `facebook.auth` with your `Custom URI scheme`!
-* For iOS: navigate to `Player Settings > Other > Configuration` and add your `Custom URI scheme` to `Supported URL schemes`, for example "facebook.auth"
-* For Universal Windows Platform: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it **MUST** contain a period symbol, for example `facebook.auth`), then enable `InternetClient` in `Capabilities`.
+* For **Android, iOS, UWP**: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below.
+* For **Android**: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URI scheme` inside, like `<data android:scheme="facebook.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO REPLACE** `facebook.auth` with your `Custom URI scheme`!
+* For **iOS**: navigate to `Player Settings > Other > Configuration` and add your `Custom URI scheme` to `Supported URL schemes`.
+* For **Universal Windows Platform**: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it **MUST** contain a period symbol, for example `facebook.auth`), then enable `InternetClient` in `Capabilities`.
 
 ### Setup steps
 1) Visit https://developers.facebook.com/apps
@@ -68,8 +68,8 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
 2) Call `FacebookAuth.Auth`
-	* For Android, iOS, UWP: pass `App ID` and `Custom URI scheme` (or `Protocol`)
-	* For Windows, Mac and WebGL: pass `App ID`
+	* For **Android, iOS, UWP**: pass `App ID` and `Custom URI scheme` (or `Protocol`)
+	* For **Windows, Mac and WebGL**: pass `App ID`
 3) Set `AuthCallback` as the last argument for `FacebookAuth.Auth`
 4) Build and test
 
