@@ -25,12 +25,14 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 	- The platforms don't support deep linking
 	- `Redirect URI` is `http://localhost:port/` with a random port
 	- The app listens to localhost with 'HttpListener' to obtain `code`
+	- Further workflow is the same (exchanging `code`, requesting user data)
 
 * For WebGL
 	- The platform doesn't support deep linking, but also can't listen to localhost
 	- The app requests `access token` directly (the `code` exhange step is skipped)
 	- `Redirect URI` is `Application.absoluteURL` which is the URL of the app on web hosting
 	- The app is launched in a new browser tab and obtains `access token` from `Application.absoluteURL`
+	- The app can now request user data with `access token`
 
 ### Terminology
 * `Custom URL scheme` is the first part of an URL before `:`, it's used to determine an app that should be launched. The second part of an URL is `path`, it can be used to pass additional parameters to the app. For example "facebook.auth:/oauth2callback", "facebook.auth" is a scheme and "/oauth2callback" is a path. It's the way how _deep linking_ works when your app is launched by URL redirecting. Note that the path should begin with a single slash, which is different from regular HTTP URLs.
