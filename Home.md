@@ -8,7 +8,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 * More security for client-server apps (get an access token on a client, get all user data on a server to avoid **tampering**)
 
 ### Alternatives
-* [Facebook SDK for Unity](https://developers.facebook.com/docs/unity/)
+* [Facebook SDK for Unity](https://developers.facebook.com/docs/unity/) (massive, Standalone and WebGL not supported)
 
 ### Terminology
 * `URI` is a uniform resource identifier.
