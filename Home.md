@@ -39,7 +39,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 ### OAuth Intermediary Endpoint
 `OAuth Intermediary Endpoint` is used to workaround 2 issues:
 1. Facebook doesn't allow deep links for `Valid OAuth Redirect URIs` (deep linking works for Android, iOS and UWP).
-2. Standalone platforms (Windows and Mac) and WebGL don't support deep linking (direct `OAuth Redirect` doesn't work in this case). `Intermediary Endpoint` handles `OAuth Redirect` and temporarily saves `code` that can be further requested by the app using POST.
+2. Standalone platforms (Windows and Mac) and WebGL don't support deep linking (direct `OAuth Redirect` is not possible in this case). `Intermediary Endpoint` handles `OAuth Redirect` and temporarily saves `code` that can be further requested by the app using POST.
 
 `OAuth Intermediary Endpoint` has the following URL https://hippogames.dev/api/oauth/ and contains 3 methods:
 * `init` should be called before navigating to Facebook `Authorization Endpoint` with `state` and `Redirect URI` parameters
