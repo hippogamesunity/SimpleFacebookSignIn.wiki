@@ -13,7 +13,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 ### Understanding how it works
 * General workflow:
 	- An app navigates a user to a server OAuth endpoint using a default web browser (embedded webviews are not allowed)
-	- The user signs in using his login and password
+	- The user signs in with his login and password
 	- The server OAuth endpoint redirects the user to `Redirect URI` (it's a deep link to the app when possible) and provides `code` to the app (in URI parameters)
 	- The app is activated, obtains `code` and exchanges it for `access token`
 	- The app requests user data with `access token`
