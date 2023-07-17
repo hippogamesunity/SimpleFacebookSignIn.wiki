@@ -45,7 +45,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 
 `Authorization Middleware` has the following URL https://hippogames.dev/api/oauth/ and contains 3 methods:
 * `init` should be called before navigating to Facebook `Authorization Endpoint` with `state` and `Redirect URI` parameters
-* `redirect` is called by Facebook `Authorization Endpoint` with `state` and `code` after a user performs sign-in
+* `redirect` is called by Facebook `Authorization Endpoint` with `state` and `code` after users perform sign-in
 * `getcode` should be called from Standalone platforms (Windows and Mac) and WebGL to obtain `code`
 
 ### Can I trust to Authorization Middleware? Is it secure to use 3rd party service?
