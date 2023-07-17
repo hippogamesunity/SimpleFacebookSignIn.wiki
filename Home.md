@@ -5,7 +5,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 * Cross-platform user auth for cross-platform games and apps
 * No plugins, no 3rd party libs, no dependencies
 * No impact to build size
-* More security for client-server apps (get an access token on a client, get all user data on a server to avoid tampering)
+* More security for client-server apps (get an access token on a client, get all user data on a server to avoid **tampering**)
 
 ### Alternatives
 * [Facebook SDK for Unity](https://developers.facebook.com/docs/unity/)
