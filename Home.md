@@ -38,7 +38,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 ### Terminology
 * `URI` is a uniform resource identifier.
 * `URL` is a uniform resource locator. URL is the subset of URI, it identifies the web address or location of a unique resource.
-* `Custom URI scheme` is the first part of a URI before `:`, it's used to determine an app that should be activated. The second part of a URI is `path`, it can be used to pass additional parameters to the app. For example, `facebook.auth:/oauth2callback` has `facebook.auth` scheme and `/oauth2callback` path. It's the way how _deep linking_ works when your app is activated by URI redirecting. Note that `path` should begin with a single slash, which is different from regular HTTP URLs.
+* `Custom URI scheme` is the first part of a URI before `:`, it's used to determine an app that should be activated. The second part of a URI is `path`, it can be used to pass additional parameters to the app. For example, `facebook.auth:/oauth2callback` has `facebook.auth` scheme and `/oauth2callback` path. It's the way how **deep linking** works when your app is activated by URI redirecting. Note that `path` should begin with a single slash, which is different from regular HTTP URLs.
 * `Protocol` for Universal Windows Platform is the same thing as `Custom URI scheme` for Android and iOS.
 
 ### Preconditions
