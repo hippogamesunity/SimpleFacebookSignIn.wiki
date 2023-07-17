@@ -25,7 +25,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 * General workflow:
 	- Your app navigates users to Facebook `Authorization Endpoint` using a default web browser (embedded webviews are not allowed)
 	- Users perform sign-in using their login and password (if they are not signed in already)
-	- Facebook `Authorization Endpoint` redirects the user to `Redirect URI` (it's a deep link to the app when possible) and provides `code` to the app in URI parameters)
+	- Facebook `Authorization Endpoint` redirects users to `Redirect URI` (this can be a deep link when possible) and provides `code` to the app in URI parameters)
 	- The app is activated and obtains `code` 
 	- The app exchanges `code` for `access token`
 	- The app requests user data with `access token`
