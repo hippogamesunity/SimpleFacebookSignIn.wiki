@@ -1,5 +1,5 @@
 ### Welcome to Simple Facebook Sign-In wiki!
-The asset provides Facebook sign-in with OAuth 2.0 for **Android, iOS, Windows, Mac, Universal Windows Platform (UWP)** and WebGL apps made with Unity.
+The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Mac, Universal Windows Platform (UWP) and WebGL apps made with Unity.
 
 ### Benefits
 * Cross-platform user auth for cross-platform games and apps
