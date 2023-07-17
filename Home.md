@@ -36,14 +36,16 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 	- The app can now request user data with `access token`
 
 ### Terminology
-* `Custom URL scheme` is the first part of an URL before `:`, it's used to determine an app that should be launched. The second part of an URL is `path`, it can be used to pass additional parameters to the app. For example "facebook.auth:/oauth2callback", "facebook.auth" is a scheme and "/oauth2callback" is a path. It's the way how _deep linking_ works when your app is launched by URL redirecting. Note that the path should begin with a single slash, which is different from regular HTTP URLs.
-* `Protocol` for Universal Windows Platform is the same thing as `Custom URL scheme` for Android and iOS.
+* `URI` is a uniform resource identifier.
+* `URL` is a uniform resource locator. URL is the subset of URI, it identifies the web address or location of a unique resource.
+* `Custom URI scheme` is the first part of a URI before `:`, it's used to determine an app that should be activated. The second part of a URI is `path`, it can be used to pass additional parameters to the app. For example, `facebook.auth:/oauth2callback` has `facebook.auth` scheme and `/oauth2callback` path. It's the way how _deep linking_ works when your app is activated by URI redirecting. Note that `path` should begin with a single slash, which is different from regular HTTP URLs.
+* `Protocol` for Universal Windows Platform is the same thing as `Custom URI scheme` for Android and iOS.
 
 ### Preconditions
-* **COME UP** with your `Custom URL scheme` (or `Protocol`), in my example it is "facebook.auth", but it can be "facebook.auth" (**note** that `Custom URL scheme` (or `Protocol`) is not the same as your actual package name or bundle id)
+* **COME UP** with your `Custom URI scheme` (or `Protocol`), in my example it is "facebook.auth", but it can be "facebook.auth" (**note** that `Custom URI scheme` (or `Protocol`) is not the same as your actual package name or bundle id)
 * For Android, iOS, UWP: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below
-* For Android: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URL scheme` inside, like `<data android:scheme="facebook.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO CHANGE** "facebook.auth" to your `Custom URL scheme`!
-* For iOS: navigate to `Player Settings > Other > Configuration` and add your `Custom URL scheme` to `Supported URL schemes`, for example "facebook.auth"
+* For Android: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URI scheme` inside, like `<data android:scheme="facebook.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO CHANGE** "facebook.auth" to your `Custom URI scheme`!
+* For iOS: navigate to `Player Settings > Other > Configuration` and add your `Custom URI scheme` to `Supported URL schemes`, for example "facebook.auth"
 * For Universal Windows Platform: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it MUST contain a period symbol, for example "facebook.auth"), then enable `InternetClient` in `Capabilities`
 
 ### Setup steps
@@ -61,7 +63,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
 2) Call `FacebookAuth.Auth`
-	* For Android, iOS, UWP: pass `Client ID` and `Custom URL scheme` (or `Protocol`)
+	* For Android, iOS, UWP: pass `Client ID` and `Custom URI scheme` (or `Protocol`)
 	* For Windows, Mac and WebGL: pass `Client ID`
 3) Set `AuthCallback` as the last argument for `FacebookAuth.Auth`
 4) Build and test
