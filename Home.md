@@ -11,22 +11,26 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 * [Facebook SDK for Unity](https://developers.facebook.com/docs/unity/)
 
 ### Understanding how it works
-* For Android, iOS, Universal Windows Platform:
-	- Request an auth code with redirecting to the app using deep linking
-	- Receive the auth code by handling Application.deepLinkActivated
-	- Exchange the auth code for an access token using UnityWebRequest
-	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
+* General workflow:
+1) An app navigates a user to the server OAuth endpoint using a default web browser (embedded webviews are not allowed)
+2) The user signs in using his login and password
+3) The server OAuth endpoint redirects the user to `Redirect URI` (it's a deep link to the app when possible) and provides `code` to the app (in URI parameters)
+4) The app is activated, obtains `code` and exchanges it for `access token`
+5) The app requests user data with `access token`
 
-* For Windows and Mac
-	- Request an auth code with loopback to localhost
-	- Receive the auth code by listening localhost using System.Net.HttpListener
-	- Exchange the auth code for an access token using UnityWebRequest
-	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
+* For Android, iOS, Universal Windows Platform:
+	- `Redirect URI` is a deep link which activates the app and provides URI parameters
+
+* For Windows, Mac and Editor
+	- The platforms don't support deep linking
+	- `Redirect URI` is "http://localhost" with a random port
+	- The app listens to localhost with 'HttpListener' to obtain `code`
 
 * For WebGL
-	- Request an access token with redirecting by URL (the app will be launched in a new browser tab)
-	- Get the access token from Application.absoluteURL
-	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
+	- The platform doesn't support deep linking, but also can't listen to localhost
+	- The app requests `access token` directly (the `code` exhange step is skipped)
+	- `Redirect URI` is `Application.absoluteURL` which is the URL of the app on web hosting
+	- The app is launched in a new browser tab and obtains `access token` from `Application.absoluteURL`
 
 ### Terminology
 * `Custom URL scheme` is the first part of an URL before `:`, it's used to determine an app that should be launched. The second part of an URL is `path`, it can be used to pass additional parameters to the app. For example "facebook.auth:/oauth2callback", "facebook.auth" is a scheme and "/oauth2callback" is a path. It's the way how _deep linking_ works when your app is launched by URL redirecting. Note that the path should begin with a single slash, which is different from regular HTTP URLs.
