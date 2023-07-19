@@ -31,7 +31,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 	- The app requests user data with `access token` (ID, name, email and other data according access scope defined)
 
 * For **Android, iOS, Universal Windows Platform** (these platforms support deep linking):
-	- `Redirect URI` is a deep link which activates the app and provides URI parameters
+	- `Redirect URI` is a deep link which activates the app and provides `code` in URI parameters
 
 * For **Windows, Mac, WebGL and Editor** (these platforms don't support deep linking):
 	- `Redirect URI` is empty (not used), in this case `Authorization Middleware` will temporarily save `code` that can be further requested by the app
