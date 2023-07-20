@@ -77,7 +77,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 
 ### Next steps (extend the asset by yourself):
 * Remove logs in `GoogleAuth.Log` for production (sensitive data is logged)
-* Deploy your own `Authorization Middleware` (for enterprise or if you don't want to depend on public infrustructure)
+* Deploy your own `Authorization Middleware` (for enterprise or if you don't want to depend on free public infrustructure)
 * You can add more access scopes (like `email`) from your Facebook app settings, then edit `UserInfoEndpoint` and `AccessScope` constants inside the `FacebookAuth` class and extend `UserInfo` class
 * You may want to save access tokens for further use, please refer to `TokenExchangeResponse` class
 * Check `expires_in` and request a new access token with `refresh_token`
