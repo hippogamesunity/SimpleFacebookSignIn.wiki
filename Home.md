@@ -65,7 +65,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 2) Create a new app if needed
 3) Make sure that `Facebook Login` is added to `Products` (add if not)
 4) Navigate to `Facebook Login > Settings > Valid OAuth Redirect URIs` and add `https://hippogames.dev/api/oauth/redirect`
-4) Copy `App ID`
+5) Copy `App ID`
 
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
