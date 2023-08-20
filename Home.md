@@ -70,19 +70,26 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
-2) Call `FacebookAuth.Auth`
-	* For **Android, iOS, UWP**: pass `App ID` and `Custom URI scheme` (or `Protocol`)
-	* For **Windows, Mac and WebGL**: pass `App ID`
-3) Set `AuthCallback` as the last argument for `FacebookAuth.Auth`
-4) Build and test
+2) Configure `Resources/Settings.asset`
+	* For **Android, iOS, UWP**: set `App ID` and `Custom URI scheme` (or `Protocol`)
+	* For **Windows, Mac and WebGL**: set `App ID`
+3) Call `FacebookAuth.SignIn`
+4) Create `OnSignIn` callback as the only argument for `FacebookAuth.SignIn` to obtain `UserInfo`
+5) Build and test
+6) Write a review on the Asset Store :)
 
-### Next steps (extend the asset by yourself):
-* Remove logs in `GoogleAuth.Log` for production (sensitive data is logged)
-* Deploy your own `Authorization Middleware` (for enterprise or if you don't want to depend on free public infrustructure)
-* You can add more access scopes (like `email`) from your Facebook app settings, then edit `UserInfoEndpoint` and `AccessScope` constants inside the `FacebookAuth` class and extend `UserInfo` class
-* You may want to save access tokens for further use, please refer to `TokenExchangeResponse` class
-* Check `expires_in` and request a new access token with `refresh_token`
-* If you have own backend (server-side), send access tokens and get user info on it (to avoid tapmering user data when sending from a client to your server)
+### Best practices
+* Before calling `FacebookAuth.SignIn`, check if a user is already signed in (`FacebookAuth.SavedAuth != null`)
+* If so, get `FacebookAuth.SavedAuth.UserInfo` and do not call `FacebookAuth.SignIn`
+* Create `Sign out` button if needed (call `FacebookAuth.SignOut`)
+* Remove debug logs in `FacebookAuth.Log` for production
+
+### Next steps (optional)
+* Subscribe to `FacebookAuth.OnTokenResponse` event to get `TokenResponse` (alternatively, get it from `GoogleAuth.SavedAuth.TokenResponse`)
+* If you have a backend (server), send `TokenResponse` to it (to avoid tapmering user data when sending from clients to your server)
+* Validate `JSON Web Token (JWT)` encoded in `TokenResponse.id_token` on your server (refer to `JWT` class for parsing and signature validation example)
+* For **Standalone**, you can modify `StandaloneTemplate.html` to edit the message "Success! Please close the browser tab and return to the app."
+* For **WebGL**, consider deploying your own `Authorization Middleware`
 
 ### Notes
 * Don't use the default `App ID` and `Custom URI scheme` that come with the asset in production, they are for test purposes only and can be disabled/blocked
