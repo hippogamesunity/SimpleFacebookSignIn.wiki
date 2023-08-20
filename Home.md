@@ -6,6 +6,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 * No plugins, no 3rd party libs, no dependencies
 * No impact to build size
 * More security for client-server apps (get an access token on a client, get all user data on a server to avoid **tampering**)
+* [JSON Web Tokens (JWT) validation](https://github.com/hippogamesunity/SimpleFacebookSignIn/wiki/JSON-Web-Tokens-(JWT)-validation)
 
 ### Alternatives
 * [Facebook SDK for Unity](https://developers.facebook.com/docs/unity/) (massive, Standalone and WebGL not supported)
