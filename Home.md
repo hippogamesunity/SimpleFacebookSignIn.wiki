@@ -48,7 +48,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 
 ### Authorization Middleware
 `Authorization Middleware` is used to workaround 2 issues:
-1. Facebook doesn't allow deep links for `Valid OAuth Redirect URIs` (deep linking works for Android, iOS and UWP).
+1. Facebook doesn't allow deep links for `Valid OAuth Redirect URIs` (deep linking works for Android, iOS, macOS, UWP and ~Windows).
 2. Standalone platforms (Windows and Mac) and WebGL don't support deep linking (direct `OAuth Redirect` is not possible in this case). `Authorization Middleware` handles `OAuth Redirect` and temporarily saves `code` that can be further requested by the app using POST.
 
 `Authorization Middleware` has the following URL https://hippogames.dev/api/oauth/ and contains 3 methods:
