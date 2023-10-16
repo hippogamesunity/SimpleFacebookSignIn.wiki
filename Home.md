@@ -77,19 +77,21 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
-2) Configure `Resources/Settings.asset`
-	* For **Android, iOS, UWP**: set `App ID` and `Custom URI scheme` (or `Protocol`)
-	* For **Windows, Mac and WebGL**: set `App ID`
-3) Call `FacebookAuth.SignIn`
+2) Configure `Resources/FacebookAuthSettings.asset`
+	* For **Android, iOS, macOS, Windows and UWP**: set `Client ID` (which is `App ID`) and `Custom URI scheme` (or `Protocol`)
+	* For **WebGL**: set `Client ID` (which is `App ID`) only
+3) Create a new instance of `FacebookAuth` and call `FacebookAuth.SignIn`
 4) Create `OnSignIn` callback as the only argument for `FacebookAuth.SignIn` to obtain `UserInfo`
 5) Build and test
 6) Write a review on the Asset Store :)
 
 ### Best practices
-* Before calling `FacebookAuth.SignIn`, check if a user is already signed in (`FacebookAuth.SavedAuth != null`)
-* If so, get `FacebookAuth.SavedAuth.UserInfo` and do not call `FacebookAuth.SignIn`
-* Create `Sign out` button if needed (call `FacebookAuth.SignOut`)
-* Remove debug logs in `FacebookAuth.Log` for production
+* Call `FacebookAuth.SignIn` with `caching: true` to return cached `UserInfo`
+* Call `FacebookAuth.SignIn` with `caching: false` to request `UserInfo` from Facebook
+* Call `FacebookAuth.GetAccessToken` instead of `FacebookAuth.SignIn` if you need an access token only (and don't need `UserInfo`)
+* You can use `FacebookAuth.SavedAuth` to get `TokenResponse` or `UserInfo` (don't forget to check all values for null)
+* Call `FacebookAuth.SignOut` when 'Sign out` button is pressed (optional)
+* Disable debug logs for production by setting `FacebookAuth.DebugLog = false`
 
 ### Next steps (optional)
 * Subscribe to `FacebookAuth.OnTokenResponse` event to get `TokenResponse` (alternatively, get it from `GoogleAuth.SavedAuth.TokenResponse`)
