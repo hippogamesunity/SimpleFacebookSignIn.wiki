@@ -94,10 +94,11 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 * Disable debug logs for production by setting `FacebookAuth.DebugLog = false`
 
 ### Next steps (optional)
-* Subscribe to `FacebookAuth.OnTokenResponse` event to get `TokenResponse` (alternatively, get it from `GoogleAuth.SavedAuth.TokenResponse`)
+* You can add extra access scopes in `Resources/FacebookAuthSettings.asset`
 * If you have a backend (server), send `TokenResponse` to it (to avoid tapmering user data when sending from clients to your server)
-* Validate `JSON Web Token (JWT)` encoded in `TokenResponse.id_token` on your server (refer to `JWT` class for parsing and signature validation example)
-* Deploy your own `Authorization Middleware` (for enterprise or if you don't want to depend on free public infrustructure)
+* Validate `JSON Web Token (JWT)` encoded in `TokenResponse.IdToken` on your server (refer to `JWT` class for parsing and signature validation example)
+* For **Editor**, you can modify `StandaloneTemplate.html` (used by the loopback flow) to edit the message "Success! Please close the browser tab and return to the app."
+* Consider deploying your own `Authorization Middleware`
 
 ### Notes
 * Don't use the default `App ID` and `Custom URI scheme` that come with the asset in production, they are for test purposes only and can be disabled/blocked
