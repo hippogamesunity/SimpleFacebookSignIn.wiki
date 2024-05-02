@@ -5,6 +5,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 * Cross-platform user auth for cross-platform games and apps
 * No plugins, no 3rd party libs, no dependencies
 * No impact to build size
+* Get access tokens to make Facebook API calls
 * More security for client-server apps (get an access token on a client, get all user data on a server to avoid **tampering**)
 * [JSON Web Tokens (JWT) validation](https://github.com/hippogamesunity/SimpleFacebookSignIn/wiki/JSON-Web-Tokens-(JWT)-validation)
 
@@ -74,14 +75,15 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 3) Make sure that `Facebook Login` is added to `Products` (add if not)
 4) Navigate to `Facebook Login > Settings > Valid OAuth Redirect URIs` and add `https://hippogames.dev/api/oauth/redirect`
 5) Copy `App ID`
+6) Configure `Resources/FacebookAuthSettings.asset`
+	* For **Android, iOS, macOS, Windows and UWP**: set `Client ID` (which is `App ID`) and `Custom URI scheme` (or `Protocol`)
+	* For **WebGL**: set `Client ID` (which is `App ID`) only
 
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
-2) Configure `Resources/FacebookAuthSettings.asset`
-	* For **Android, iOS, macOS, Windows and UWP**: set `Client ID` (which is `App ID`) and `Custom URI scheme` (or `Protocol`)
-	* For **WebGL**: set `Client ID` (which is `App ID`) only
-3) Create a new instance of `FacebookAuth` and call `FacebookAuth.SignIn`
-4) Create `OnSignIn` callback as the only argument for `FacebookAuth.SignIn` to obtain `UserInfo`
+2) Create a new instance of `FacebookAuth`
+3) Call `FacebookAuth.SignIn` or `FacebookAuth.GetAccessToken` (for further API calls)
+4) Create `OnSignIn` or `OnGetAccessToken` callbacks
 5) Build and test
 6) Write a review on the Asset Store :)
 
