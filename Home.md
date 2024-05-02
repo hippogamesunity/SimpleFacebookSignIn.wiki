@@ -70,7 +70,7 @@ The asset provides Facebook sign-in with OAuth 2.0 for Android, iOS, Windows, Ma
 * For **Universal Windows Platform**: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it **MUST** contain a period symbol, for example `simple.auth`), then enable `InternetClient` in `Capabilities`.
 
 ### Setup steps
-1) Visit https://developers.facebook.com/apps
+1) Visit [Meta for Developers](https://developers.facebook.com/apps)
 2) Create a new app if needed
 3) Make sure that `Facebook Login` is added to `Products` (add if not)
 4) Navigate to `Facebook Login > Settings > Valid OAuth Redirect URIs` and add `https://hippogames.dev/api/oauth/redirect`
