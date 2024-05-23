@@ -1,0 +1,1 @@
+All user data is temporary stored in the app only. To delete your data, clear app storage or unistall the app.
